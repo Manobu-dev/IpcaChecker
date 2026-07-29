@@ -17,9 +17,11 @@
 
 Este projeto foi desenvolvido com o objetivo de automatizar a consulta do **Índice Nacional de Preços ao Consumidor Amplo (IPCA)** utilizando a **API oficial do IBGE**.
 
-A aplicação realiza a comunicação com a API, interpreta os dados retornados em formato JSON e identifica automaticamente o índice mais recente disponível.
+A aplicação realiza a comunicação com a API, interpreta os dados retornados em formato JSON, identifica automaticamente o índice mais recente disponível e salva o último resultado consultado em um arquivo local.
 
-Além de atender a uma necessidade prática, o projeto foi utilizado para aprofundar conhecimentos em consumo de APIs REST, organização de código, tratamento de exceções e desenvolvimento de automações em Python.
+Com isso, o sistema consegue comparar a consulta atual com a última execução e informar quando o IPCA ainda não mudou, evitando processamento desnecessário em futuras evoluções da automação.
+
+Além de atender a uma necessidade prática, o projeto foi utilizado para aprofundar conhecimentos em consumo de APIs REST, organização de código, manipulação de arquivos JSON, tratamento de exceções e desenvolvimento de automações em Python.
 
 ---
 
@@ -29,6 +31,9 @@ Além de atender a uma necessidade prática, o projeto foi utilizado para aprofu
 - ✅ Obtenção do índice mais recente do IPCA
 - ✅ Processamento de respostas em JSON
 - ✅ Tratamento de erros de requisição
+- ✅ Extração de ano, mês, período e valor do IPCA
+- ✅ Persistência do último IPCA consultado em `data/last_ipca.json`
+- ✅ Comparação com a última consulta salva
 - ✅ Estrutura organizada para futuras evoluções
 
 ---
@@ -38,8 +43,9 @@ Além de atender a uma necessidade prática, o projeto foi utilizado para aprofu
 | Tecnologia | Utilização |
 |------------|------------|
 | Python | Desenvolvimento da aplicação |
-| Requests | Consumo da API |
-| JSON | Manipulação dos dados |
+| Requests | Consumo da API do IBGE |
+| JSON | Manipulação e persistência dos dados |
+| pathlib | Gerenciamento de caminhos de arquivo |
 | Git | Controle de versão |
 
 ---
@@ -49,12 +55,13 @@ Além de atender a uma necessidade prática, o projeto foi utilizado para aprofu
 ```text
 📦 ipca-api-automation
 
-├── src
-│   ├── main.py
-│   ├── services
-│   ├── utils
-│   └── config
+├── data
+│   └── last_ipca.json
 │
+├── src
+│   └── main.py
+│
+├── .gitignore
 ├── requirements.txt
 └── README.md
 ```
@@ -93,23 +100,32 @@ python src/main.py
 
 # 📸 Demonstração
 
-Exemplo de saída:
+Exemplo de saída quando existe um novo IPCA:
 
 ```text
-===========================
-Consulta do IPCA
-===========================
-
-Período:
-2025-12
-
-Valor:
-0,45%
-
-Consulta realizada com sucesso.
+IPCA - 2026/06: 0.16%
 ```
 
-*(Substitua por uma captura real da aplicação quando finalizar a primeira versão.)*
+Exemplo de saída quando o período consultado já está salvo:
+
+```text
+O IPCA não mudou desde a última execução.
+```
+
+O último IPCA consultado fica salvo em:
+
+```text
+data/last_ipca.json
+```
+
+Exemplo:
+
+```json
+{
+  "periodo": "202606",
+  "valor": "0.16"
+}
+```
 
 ---
 
@@ -121,16 +137,21 @@ Consulta realizada com sucesso.
 - Processamento do JSON
 - Organização inicial do projeto
 - Tratamento básico de erros
+- Extração do IPCA mais recente
+- Salvamento do último IPCA consultado em arquivo JSON
+- Comparação entre a consulta atual e a última consulta salva
 
 ## 🚧 Em desenvolvimento
 
 - Histórico das consultas
-- Registro em banco de dados
-- Execução automática diária
+- Melhor tratamento para primeira execução sem arquivo salvo
 - Logs da aplicação
+- Melhorias na formatação da saída
 
 ## 🔮 Futuras melhorias
 
+- Banco de dados
+- Execução automática diária
 - Dashboard Web
 - Docker
 - GitHub Actions
@@ -146,9 +167,11 @@ Durante o desenvolvimento deste projeto foram praticados conceitos importantes c
 
 - Consumo de APIs REST
 - Manipulação de dados em JSON
+- Leitura e escrita de arquivos com Python
 - Organização de aplicações Python
 - Tratamento de exceções
 - Separação de responsabilidades
+- Comparação entre estado atual e estado salvo
 - Boas práticas de versionamento com Git
 
 ---
